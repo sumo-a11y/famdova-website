@@ -54,3 +54,6 @@ desktop.ini
 
 # Claude Code local session data
 .claude/
+
+# Next.js prototype kept as its own repo for now
+famdova-site/

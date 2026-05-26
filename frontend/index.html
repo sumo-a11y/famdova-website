@@ -9,6 +9,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // Decode SPA path injected by 404.html so vue-router can take over.
+      (function () {
+        if (window.location.search.indexOf('?/') === 0) {
+          var decoded = window.location.search.slice(2).split('&')[0].replace(/~and~/g, '&');
+          var extra = window.location.search.indexOf('&') >= 0
+            ? '?' + window.location.search.slice(window.location.search.indexOf('&') + 1)
+            : '';
+          window.history.replaceState(null, '', window.location.pathname.replace(/\/$/, '/') + decoded + extra + window.location.hash);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
