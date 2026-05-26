@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #FFFFFF;
+  --cream: #FFFFFF;
+  --ink: #081A36;
+  --ink-soft: rgba(8, 26, 54, 0.72);
+  --ink-faint: rgba(8, 26, 54, 0.42);
+  --clay: #0E2A52;
+  --navy: #0E2A52;
+  --navy-dark: #081A36;
+  --navy-light: #3F6CA6;
+  --slate: #3F4A5C;
+  --mist: #8390A6;
+  --cloud: #F6F8FB;
+  --line: #E5EBF1;
+  --indigo: #3F6CA6;
+  --ochre: #0E2A52;
+}
+
+html,
+body,
+#app {
+  background: #FFFFFF;
+  color: var(--navy-dark);
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Display headings use heavier Manrope */
+.font-display {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* "Soft" display variant — keep utility name for backwards compatibility, render as light weight */
+.font-display-soft {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  letter-spacing: -0.01em;
+}
+
+/* "Mono" alias — render as Manrope medium with tracking for small caps labels */
+.font-mono {
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+}
+
+/* Reusable reveal animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
